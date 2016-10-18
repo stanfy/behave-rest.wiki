@@ -1,4 +1,4 @@
-### Currently implemented steps:
+## Currently implemented steps:
 
 <br />
 #### I set base URL to "{base_url}"
@@ -125,3 +125,26 @@ Checks that response header's value equals provided value
 #### the response structure should equal "{expected_response_structure}"
 
 Checks that JSON in response validates against provided structure (uses Trafaret)
+
+<br />
+### Steps related to SSL validation:
+
+<br />
+#### I do not want to verify SSL certs
+
+Sets `context.verify_ssl` parameter to `False`, thus disabling `requests` check for certificates validity
+
+<br />
+#### I want to verify SSL certs
+
+Sets `context.verify_ssl` parameter to `True`, thus enabling `requests` check for certificates validity
+
+<br />
+#### I make an untrusted {request_verb} request to "{url_path_segment}"
+
+Makes specified request to `context.base_url` + provided path, using headers stored in context, without parameters, with disabled SSL validation
+
+<br />
+#### I make an untrusted {request_verb} request to "{url_path_segment}" with parameters
+
+Makes specified request to `context.base_url` + provided path, using headers stored in context, with parameters, and disabled SSL validation
